@@ -1,0 +1,28 @@
+{
+  "name": "docker-sre-agent",
+  "version": "1.0.0",
+  "description": "AI SRE Agent that monitors and triages Docker containers using LangGraph",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "npx tsx src/index.ts"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.3.62",
+    "@langchain/langgraph": "^0.2.36",
+    "@langchain/openai": "^0.4.9",
+    "dockerode": "^4.0.9",
+    "dotenv": "^16.4.7",
+    "zod": "3.25.67"
+  },
+  "devDependencies": {
+    "@types/dockerode": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "overrides": {
+    "zod": "3.25.67"
+  }
+}

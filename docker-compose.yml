@@ -1,0 +1,32 @@
+services:
+  healthy-app:
+    image: nginx:alpine
+    container_name: healthy-app
+    ports:
+      - "8081:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  crashing-app:
+    build:
+      context: ./test-apps/crashing-app
+    container_name: crashing-app
+    restart: "on-failure:5"
+    environment:
+      - CRASH_AFTER_SECONDS=10
+
+  overloaded-app:
+    build:
+      context: ./test-apps/overloaded-app
+    container_name: overloaded-app
+    ports:
+      - "8082:3000"
+    deploy:
+      resources:
+        limits:
+          memory: 64M
+    environment:
+      - LEAK_RATE_MB=5
